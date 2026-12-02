@@ -108,7 +108,8 @@ Supporting guides in `doc/ai/`:
 
 [doc/audit.md](doc/audit.md) tracks confirmed outstanding findings. Its historical
 empty state is not a fresh whole-repository audit. Preserve existing findings
-and unrelated work; do not run destructive `make cleanall` or rewrite history.
+and unrelated work; do not run destructive `make cleanall`. Rewrite history only
+when the user explicitly requests it.
 Workflow instructions describe task scope and do not replace runtime permissions.
 
 ## Conventions

@@ -66,7 +66,8 @@ the conflict; continue independent safe units. Merge audit edits.
 
 Resolve the intended operation with the user before mutating during a merge,
 rebase or cherry-pick, or committing on detached HEAD. Do not switch branches
-or rewrite history to bypass an unresolved operation.
+or rewrite history to bypass an unresolved operation unless the user explicitly
+requests it.
 
 ## Validation
 
@@ -113,7 +114,8 @@ Standalone `x-review`, including `--fix`, never stages, commits or versions.
 4. Use the repository's conventional English commit subjects. Write multiline
    messages to a temporary file and use `git commit --file`; include no
    co-author/generated-by trailer. Verify each commit and compare status with
-   baseline. No amend, rebase, force-push or destructive cleanup.
+   baseline. Amend, rebase, and force-push require the user's explicit request;
+   no destructive cleanup.
 
 Keep the starting version and release decision in the invocation ledger. A
 version bump is owed when tracked `.rs` files changed since the latest commit

@@ -35,4 +35,5 @@ reject unknown options.
 6. Report scope, coverage/gaps, evidence, dispositions and validation limits.
    A clean scoped review is not a full-repository correctness claim.
 
-Never stage, commit, bump versions, tag, push or publish in this workflow.
+Do not stage, commit, bump versions, tag, push, or publish in this workflow
+unless the user explicitly requests it.
