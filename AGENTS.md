@@ -93,26 +93,7 @@ commit or version workflows.
 | [`$x-tidy-docs`](.agents/skills/x-tidy-docs/SKILL.md) | Reconcile guides, examples, and skill metadata with their sources. All documentation by default, or selected paths. |
 | [`$x-tidy-code`](.agents/skills/x-tidy-code/SKILL.md) | Merge duplicated and redundant code into its owner without changing behavior. A path or module narrows the pass. |
 
-Read [workflow-policy.md](docs/ai/workflow-policy.md) for scope resolution,
-worktree ownership, serial validation and local version/commit rules. Commit
-workflows complete one owed version bump for tracked Rust changes since the
-last version commit; docs/config-only work does not create one. They never
-push, open a PR, tag or publish. Publishing remains a human action; an explicit
-user request to push is separate authorization.
-
-Supporting guides in `docs/ai/`:
-
-- [review-core.md](docs/ai/review-core.md) — evidence, subsystem mapping and audit registry rules
-- [technical-patterns.md](docs/ai/technical-patterns.md) — bug catalog; HISTORICAL entries are past defects, not current findings
-- [false-positive-guide.md](docs/ai/false-positive-guide.md) — refute candidates before reporting
-- [err/common](docs/ai/patterns/err-common.md), [execution](docs/ai/patterns/exec.md),
-  [algorithms](docs/ai/patterns/algo.md) and [encoding](docs/ai/patterns/ende.md) — subsystem contracts
-
-[docs/audit.md](docs/audit.md) tracks confirmed outstanding findings. Its historical
-empty state is not a fresh whole-repository audit. Preserve existing findings
-and unrelated work; do not run destructive `make cleanall`. Rewrite history only
-when the user explicitly requests it.
-Workflow instructions describe task scope and do not replace runtime permissions.
+See the [RUC skill rules](.agents/skill-rules/) for validation, versioning and subsystem review.
 
 ## Conventions
 
