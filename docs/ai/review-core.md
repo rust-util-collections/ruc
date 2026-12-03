@@ -166,8 +166,9 @@ Consult `docs/ai/false-positive-guide.md` before finalizing any finding.
 
 ## Audit registry
 
-[../audit.md](../audit.md) is the current outstanding registry, maintained by the commit-producing workflows.
-A standalone review reports findings in the response. An empty registry or HISTORICAL
+[../audit.md](../audit.md) is the current outstanding registry, maintained by the review
+and commit-producing workflows. A review also reports its findings in the response and
+records confirmed findings in the registry. An empty registry or HISTORICAL
 bug catalog does not establish a current full audit.
 
 - **Open**: confirmed, actionable defects, including proposed fixes awaiting
