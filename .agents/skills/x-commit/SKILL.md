@@ -1,37 +1,61 @@
 ---
 name: x-commit
-description: Review intended RUC worktree changes, fix confirmed regressions, validate, and create atomic local commits with the required version update. Invoke explicitly as $x-commit, optionally with Git pathspecs.
+description: Validate intended worktree changes and create atomic local commits. Use only when the user explicitly invokes $x-commit.
 ---
 
-# Review and commit RUC changes
+# Commit intended changes
 
-Read [the workflow policy](../../../doc/ai/workflow-policy.md),
-[review core](../../../doc/ai/review-core.md),
-[technical patterns](../../../doc/ai/technical-patterns.md) and
-[the false-positive guide](../../../doc/ai/false-positive-guide.md). Resolve
-repository paths from the Git root; links are relative to this file.
+Resolve all paths from the Git top level; Markdown links are relative to this
+file. Read the invocation arguments from the user prompt.
 
-This explicit invocation authorizes local commits of intended changes and
-required fixes. Accept optional Git pathspecs; reject option-like input and
-place pathspecs after `--` when running Git commands.
+Validate and commit the selected changes locally. Follow the repository's
+release policy for any required version update or local tag.
 
-1. Record staged, unstaged and untracked baseline, starting HEAD, version and
-   ownership. Pathspecs limit intended candidates. Without them, inspect all
-   intended changes. Resolve unclear ownership without absorbing concurrent
-   work. Nothing intended and no owed bump means nothing to commit.
-2. Freeze owned paths/hunks, preserve staged boundaries and split independent
-   root causes into units. Inspect full implementations, callers/tests and
-   mapped subsystem guides for each unit.
-3. Review invariants, boundary/failure paths, global state, feature isolation
-   and API/encoding compatibility. Refute candidates before fixing confirmed
-   regressions with focused tests and relevant docs. Record unfixed confirmed
-   defects in `doc/audit.md`; do not commit a known-defective unit.
-4. Validate and commit each unit under the shared protocol. Format only owned
-   files, use serial tests, stage exact paths/hunks and inspect the candidate.
-   Keep tests, contract docs and audit changes with the corresponding fix.
-5. Review the aggregate diff and complete the final gates and owed version step
-   once. Reuse unchanged-state results; a composed overhaul owns finalization.
-6. Report scope, fixes, validation, compatibility, hashes/subjects, version and
-   untouched baseline. Preserve validated units if another unit is blocked.
+Registry path: `docs/audit.md` unless the project instructions name another.
 
-No automatic push, PR, tag, publication or history rewrite.
+## Input
+
+Optional Git pathspecs from the user prompt. Given pathspecs → only matching
+changes are candidates and everything else is baseline. Empty → all intended
+changes. Reject option-like input and unknown flags; place pathspecs after `--`
+when running Git commands. An unmatched pathspec selects nothing. A summary
+supplied in ordinary prompt text describes the intended commit. Keep explicit
+path restrictions even when the user also supplies a summary.
+
+## Preflight
+
+Run `git status --short --branch` and record the staged, unstaged, and
+untracked baseline plus the starting `HEAD` and the current version. Identify
+owned paths and hunks; preserve staged boundaries and unrelated work. If
+nothing is intended and no version step is owed, report that and stop.
+
+## Protocol
+
+1. **Freeze units.** Split the intended diff into coherent units by root cause
+   or behavior, each with its tests and documentation. Freeze each unit's
+   paths and hunks before editing.
+2. **Review each unit.** Read full implementations, callers, and the owning
+   contracts. Check invariants, boundary and failure paths, concurrency and
+   global state, feature isolation, and public or persisted compatibility.
+   Refute candidates against the evidence before acting; merge same-root
+   findings.
+3. **Defer repairs.** Report confirmed defects with their locations
+   and leave the affected unit for repair. Where a registry exists, record an
+   actionable finding according to its rules. Continue with independent units.
+4. **Validate.** Run the repository's formatting, lint, build, and test
+   gates for the affected surface. Validate in a disposable worktree when
+   other dirty baseline could affect the result. Format only owned files.
+5. **Commit.** Stage exact paths or hunks, inspect `git diff --cached`
+   (including `--check`), and commit with the repository's configured identity
+   and message style. One root cause per commit. Preserve unrelated staged hunks:
+   use an isolated index or worktree if other changes are already staged.
+   When overlap cannot be separated safely, leave it untouched, report it, and
+   continue with independent units.
+6. **Finalize.** Review the aggregate diff once, then complete the owed version
+   or release step under the repository's policy. Reuse unchanged-state
+   results; a composing `$x-overhaul` owns finalization for its invocation.
+
+## Report
+
+Scope, units held for repair, validation run, compatibility impact, commit hashes and
+subjects, version outcome, and the baseline left untouched.

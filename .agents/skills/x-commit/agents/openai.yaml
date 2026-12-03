@@ -1,5 +1,6 @@
 interface:
-  display_name: "RUC Commit"
-  short_description: "Review and commit intended RUC changes"
+  display_name: "ruc Commit"
+  short_description: "Review intended worktree changes and create atomic local commits"
+  default_prompt: "Use $x-commit to review intended worktree changes and create atomic local commits in this repository."
 policy:
   allow_implicit_invocation: false

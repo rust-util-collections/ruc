@@ -86,27 +86,29 @@ commit or version workflows.
 
 | Skill | Behavior |
 |---|---|
-| [`$x-review`](.agents/skills/x-review/SKILL.md) | Review the latest commit by default; accepts a scope and `--fix`. Only the audit is writable without `--fix`; never commits. |
-| [`$x-fix`](.agents/skills/x-fix/SKILL.md) | Recheck `doc/audit.md`, fix confirmed Open entries and create atomic local commits. |
+| [`$x-review`](.agents/skills/x-review/SKILL.md) | Review the latest commit by default, or a selected scope, and report findings in the response. |
+| [`$x-fix`](.agents/skills/x-fix/SKILL.md) | Recheck `docs/audit.md`, fix confirmed Open entries and create atomic local commits. |
 | [`$x-commit`](.agents/skills/x-commit/SKILL.md) | Review and commit intended worktree changes, optionally limited by pathspecs. |
 | [`$x-overhaul`](.agents/skills/x-overhaul/SKILL.md) | Review the latest commit by default (`all` for the full repository), fix confirmed findings and create atomic local commits. |
+| [`$x-tidy-docs`](.agents/skills/x-tidy-docs/SKILL.md) | Reconcile guides, examples, and skill metadata with their sources. All documentation by default, or selected paths. |
+| [`$x-tidy-code`](.agents/skills/x-tidy-code/SKILL.md) | Merge duplicated and redundant code into its owner without changing behavior. A path or module narrows the pass. |
 
-Read [workflow-policy.md](doc/ai/workflow-policy.md) for scope resolution,
+Read [workflow-policy.md](docs/ai/workflow-policy.md) for scope resolution,
 worktree ownership, serial validation and local version/commit rules. Commit
 workflows complete one owed version bump for tracked Rust changes since the
 last version commit; docs/config-only work does not create one. They never
 push, open a PR, tag or publish. Publishing remains a human action; an explicit
 user request to push is separate authorization.
 
-Supporting guides in `doc/ai/`:
+Supporting guides in `docs/ai/`:
 
-- [review-core.md](doc/ai/review-core.md) — evidence, subsystem mapping and audit registry rules
-- [technical-patterns.md](doc/ai/technical-patterns.md) — bug catalog; HISTORICAL entries are past defects, not current findings
-- [false-positive-guide.md](doc/ai/false-positive-guide.md) — refute candidates before reporting
-- [err/common](doc/ai/patterns/err-common.md), [execution](doc/ai/patterns/exec.md),
-  [algorithms](doc/ai/patterns/algo.md) and [encoding](doc/ai/patterns/ende.md) — subsystem contracts
+- [review-core.md](docs/ai/review-core.md) — evidence, subsystem mapping and audit registry rules
+- [technical-patterns.md](docs/ai/technical-patterns.md) — bug catalog; HISTORICAL entries are past defects, not current findings
+- [false-positive-guide.md](docs/ai/false-positive-guide.md) — refute candidates before reporting
+- [err/common](docs/ai/patterns/err-common.md), [execution](docs/ai/patterns/exec.md),
+  [algorithms](docs/ai/patterns/algo.md) and [encoding](docs/ai/patterns/ende.md) — subsystem contracts
 
-[doc/audit.md](doc/audit.md) tracks confirmed outstanding findings. Its historical
+[docs/audit.md](docs/audit.md) tracks confirmed outstanding findings. Its historical
 empty state is not a fresh whole-repository audit. Preserve existing findings
 and unrelated work; do not run destructive `make cleanall`. Rewrite history only
 when the user explicitly requests it.

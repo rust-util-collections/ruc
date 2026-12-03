@@ -1,39 +1,44 @@
 ---
 name: x-review
-description: Review RUC Rust changes or the full repository for error-chain, execution, crypto, encoding and feature regressions. Invoke explicitly as $x-review with an optional scope and --fix.
+description: Inspect a selected Git scope and report evidence-backed defects. Use only when the user explicitly invokes $x-review.
 ---
 
-# Review RUC
+# Review a change
 
-Read [the workflow policy](../../../doc/ai/workflow-policy.md),
-[review core](../../../doc/ai/review-core.md),
-[technical patterns](../../../doc/ai/technical-patterns.md) and
-[the false-positive guide](../../../doc/ai/false-positive-guide.md). Resolve
-repository paths from the Git root; links are relative to this file.
+Return findings in the response. Keep the checkout, index, refs and audit registry
+read-only. If verification needs to generate files, use a disposable snapshot.
 
-Accept one scope (`N`, `all`, `staged`, `worktree`, commit or `A..B`) and optional
-`--fix`. Empty scope means the latest commit. Use the shared scope rules;
-reject unknown options.
+## Select the scope
 
-1. Record the baseline, freeze scope and map changed paths through review core.
-   Read full functions, callers, error paths and tests. Load only the relevant
-   subsystem guides. For `all`, keep a complete tracked-file coverage ledger.
-2. Check subsystem invariants, boundaries, cleanup, global state, feature
-   isolation and API/encoding compatibility. Keep RUC's practical toolkit APIs;
-   do not turn stylistic or speculative preferences into regressions.
-3. Refute every candidate against current code, callers, guards and the false
-   positive guide. A concrete trigger and observable consequence establish a
-   finding; reviewer votes do not. Cover missing paths/invariants before claiming
-   completeness. Historical scopes retain only still-present defects.
-4. Reconcile in-scope findings in `doc/audit.md` using
-   [the registry rules](../../../doc/ai/review-core.md#audit-registry). Code stays
-   read-only without `--fix`; the registry is the only default write. An explicit
-   no-writes instruction also leaves the registry alone.
-5. With `--fix`, make confirmed in-scope fixes sequentially, add focused
-   regressions, validate with serial tests and re-review the aggregate diff.
-   Preserve unrelated baseline and leave blocked/unverified findings Open.
-6. Report scope, coverage/gaps, evidence, dispositions and validation limits.
-   A clean scoped review is not a full-repository correctness claim.
+Accept at most one scope argument. Reject options, invalid revisions and counts
+outside the available first-parent history. Record the starting HEAD and Git status.
 
-Do not stage, commit, bump versions, tag, push, or publish in this workflow
-unless the user explicitly requests it.
+| Scope | Snapshot and comparison |
+|---|---|
+| Omitted or one revision | Compare the commit with its first parent, using the empty tree for a root commit. |
+| Positive integer N | Select the last N commits on the first-parent chain. Compare HEAD with the first parent of the oldest selected commit, or the empty tree if that commit is the root. |
+| A..B | Inspect the endpoint diff and use the range log for context. |
+| staged | Inspect the index diff. Read full files and verify callers and tests from the index snapshot. |
+| worktree | Inspect the diff against HEAD and the intended untracked files. |
+| all | Inventory tracked paths and inspect their current working-tree contents, accounting for pending deletions. |
+
+Resolve revisions as commits with `git rev-parse --verify --end-of-options`
+and a quoted commit expression. Use the repository's scope conventions for
+ambiguous numeric names. For a count, `git rev-list --first-parent --count HEAD`
+gives the available history. Use `HEAD~N` only when that count exceeds N.
+For a historical selection, distinguish a still-present regression from one
+already repaired at HEAD.
+
+## Review and report
+
+Read the owning contracts, implementations, callers and tests in the selected
+snapshot. Check reachable boundary and failure paths, concurrency and public
+or persisted compatibility where relevant. Test each candidate against existing
+guards and caller obligations. For a full review, track coverage and identify
+any gaps.
+
+Group findings by root cause and order them by impact. Give the location, the
+trigger, the observed or traced outcome, and the evidence that distinguishes
+it from correct behavior. Reference existing audit IDs when applicable.
+Report the scope, checks performed and remaining limits, including when no
+confirmed findings remain.

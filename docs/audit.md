@@ -1,6 +1,6 @@
 # Audit Findings
 
-> Managed by `$x-review`, `$x-fix`, `$x-commit` and `$x-overhaul`; see
+> Managed by `$x-fix`, `$x-commit` and `$x-overhaul`; see
 > [registry rules](ai/review-core.md#audit-registry).
 
 ## Open

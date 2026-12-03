@@ -34,7 +34,7 @@ In addition, the `full` feature enables all functional features above
 (the output-format features `ansi` and `compact` are separate).
 
 Use the official latest stable Rust. This repository defines no minimum
-compiler or compatible Rust version range; see [the toolchain policy](doc/ai/workflow-policy.md#rust-toolchain).
+compiler or compatible Rust version range; see [the toolchain policy](docs/ai/workflow-policy.md#rust-toolchain).
 
 ### Documentation
 
@@ -44,10 +44,10 @@ make doc
 ```
 
 Static documentation:
-- [Chained error management](https://github.com/rust-util-collections/ruc/blob/master/doc/errmgmt.md)
-- [Local command execution](https://github.com/rust-util-collections/ruc/blob/master/doc/cmd.md)
-- [Remote command execution](https://github.com/rust-util-collections/ruc/blob/master/doc/ssh.md)
-- [Interprocess communication](https://github.com/rust-util-collections/ruc/blob/master/doc/uau.md)
+- [Chained error management](https://github.com/rust-util-collections/ruc/blob/master/docs/errmgmt.md)
+- [Local command execution](https://github.com/rust-util-collections/ruc/blob/master/docs/cmd.md)
+- [Remote command execution](https://github.com/rust-util-collections/ruc/blob/master/docs/ssh.md)
+- [Interprocess communication](https://github.com/rust-util-collections/ruc/blob/master/docs/uau.md)
 
 #### ENV VARs
 
@@ -70,9 +70,9 @@ Static documentation:
 
 [AGENTS.md](AGENTS.md) is the shared agent guide. Explicit repository workflows
 live in [`.agents/skills/`](.agents/skills/): `$x-review`, `$x-fix`, `$x-commit`
-and `$x-overhaul`. See [the workflow policy](doc/ai/workflow-policy.md) for
+and `$x-overhaul`. See [the workflow policy](docs/ai/workflow-policy.md) for
 scopes, serial validation and local version/commit behavior, and
-[the review guide](doc/ai/review-core.md) for subsystem contracts and evidence.
+[the review guide](docs/ai/review-core.md) for subsystem contracts and evidence.
 
 ### Gratitude
 

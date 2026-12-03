@@ -34,16 +34,16 @@ quote revisions, reject option-like input, and place pathspecs after `--`.
 | Input | Reviewed content |
 |---|---|
 | Empty | Latest commit versus its first parent; root commit versus the empty tree |
-| Positive integer `N` | `git log HEAD~N..HEAD` and `git diff HEAD~N HEAD` |
+| Positive integer `N` | Last N first-parent commits compared with the parent of the oldest selected commit, or the empty tree for a root commit |
 | `staged` | Index diff only |
 | `worktree` | `git diff HEAD` plus intended untracked files from `git ls-files --others --exclude-standard` |
 | `all` | Tracked-file inventory from `git ls-files` |
 | Commit | That commit versus its first parent; root commit versus the empty tree |
 | `A..B` | `git log A..B` and endpoint diff `git diff A B`; never substitute `A...B` |
 
-`x-review` and `x-overhaul` share these scopes. Only `x-review` accepts `--fix`.
+`x-review` and `x-overhaul` share these scopes.
 Reject multiple scopes, unknown flags and invalid revisions. If a count exceeds
-available parents or an all-digit token also resolves as a commit, resolve the
+available first-parent commits or an all-digit token also resolves as a commit, resolve the
 ambiguity with the user. Never silently broaden scope.
 
 Historical scopes fix only still-present defects rooted in that diff. Related
@@ -99,7 +99,7 @@ affected finding Open and prevents the version step.
 ## Atomic local commits and version
 
 Explicit `x-fix`, `x-commit` and `x-overhaul` invocations authorize local commits.
-Standalone `x-review`, including `--fix`, never stages, commits or versions.
+Standalone `x-review` returns a read-only report.
 
 1. One independent root cause per commit, with its regression, docs and audit
    update. Re-review each unit and the aggregate diff; fix new regressions in

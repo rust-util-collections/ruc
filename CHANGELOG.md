@@ -2,7 +2,7 @@
 
 Compiler requirements below are historical release notes. Current development
 uses the official latest stable Rust, without a declared compatible version
-range or minimum compiler; see [the toolchain policy](doc/ai/workflow-policy.md#rust-toolchain).
+range or minimum compiler; see [the toolchain policy](docs/ai/workflow-policy.md#rust-toolchain).
 
 #### v11.x
 
@@ -24,7 +24,7 @@ range or minimum compiler; see [the toolchain policy](doc/ai/workflow-policy.md#
 - Add: `zlib_uncompress_bounded`/`zstd_uncompress_bounded` for untrusted input
 - Chore: upgrade all dependencies to their latest stable releases; MSRV is now rustc 1.88+
 - Chore: raise MSRV to rustc 1.95+
-- Docs: full documentation pass — fix stale, unclear, and contradictory descriptions across README, `doc/`, and rustdoc comments
+- Docs: full documentation pass — fix stale, unclear, and contradictory descriptions across README, `docs/`, and rustdoc comments
 
 #### v7.x
 

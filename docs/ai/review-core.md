@@ -13,7 +13,7 @@ Before analyzing any change, gather context:
    This table is the **single source of truth** for subsystem mapping; skills
    (`$x-review`, `$x-commit`, `$x-fix`, `$x-overhaul`) reference it instead of duplicating it.
 
-   | Changed path | Subsystem | Feature(s) | Pattern guide (`doc/ai/patterns/`) |
+   | Changed path | Subsystem | Feature(s) | Pattern guide (`docs/ai/patterns/`) |
    |--------------|-----------|------------|------------------------------------------|
    | `src/err/` (mod.rs, macros.rs), `src/lib.rs` | error management | *(always on; `ansi`/`compact` switch formatting)* | `err-common.md` |
    | `src/common.rs` | collections/time/fs macros & helpers | *(always on)* | `err-common.md` |
@@ -130,8 +130,8 @@ These are enforced project conventions — violations are findings (severity LOW
 - **Macros**: `$crate::` paths (never `crate::` or unqualified sibling macros), trailing-comma support `$(,)*`
 - **rustfmt**: `max_width = 79`; check with `cargo fmt --all -- --check` and format only owned files
 - **Doc-code alignment**: public API changes must update doc comments, `README.md`,
-  `doc/*.md`, `AGENTS.md` (layout/feature/env tables), the Phase 1 mapping table
-  above, and the affected `doc/ai/patterns/` guide
+  `docs/*.md`, `AGENTS.md` (layout/feature/env tables), the Phase 1 mapping table
+  above, and the affected `docs/ai/patterns/` guide
 
 ## Phase 5: Reporting
 
@@ -161,14 +161,13 @@ Only report findings with **concrete evidence** from the code. Never report:
 - Style preferences not related to correctness
 - "Consider" suggestions without a clear downside to the current code
 
-Consult `doc/ai/false-positive-guide.md` before finalizing any finding.
+Consult `docs/ai/false-positive-guide.md` before finalizing any finding.
 
 
 ## Audit registry
 
-[../audit.md](../audit.md) is the current outstanding registry, managed by all
-four skills. A standalone review may update it without modifying code; an
-explicit no-writes request leaves it untouched. An empty registry or HISTORICAL
+[../audit.md](../audit.md) is the current outstanding registry, maintained by the commit-producing workflows.
+A standalone review reports findings in the response. An empty registry or HISTORICAL
 bug catalog does not establish a current full audit.
 
 - **Open**: confirmed, actionable defects, including proposed fixes awaiting
